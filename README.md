@@ -20,7 +20,7 @@ Anyone who shares the same offer, listing, event or update across many Facebook 
 2. **Log in to Facebook** in the same Chrome profile.
 3. **Open FAP** by clicking its icon. Go to **Groups** and load your joined groups.
 4. **Build a campaign** in **Campaigns**: write your post, choose your groups, set the delay.
-5. **Review and Launch.** Run the checks, send a test post to one group if you like, then press **Launch**.
+5. **Review and Launch.** Run the checks, send a test post to one group if you like, then press **Start posting**.
 
 When it finishes, you get a summary with every post link. The full history lives in **Activity**.
 
@@ -32,8 +32,9 @@ When it finishes, you get a summary with every post link. The full history lives
 
 ### Post faster
 - **Post to many groups at once.** The first post goes out immediately, with waits only between posts.
-- **Add photos.** Drag and drop JPEG, PNG or WebP, with a live upload bar and preview.
-- **Write variations.** FAP rotates your versions across groups so posts are not identical.
+- **Add photos.** Up to 10 per post (JPG, PNG, GIF or WEBP). Drag to reorder, and give each variation its own set if you like.
+- **Post a video.** With upload progress, and resume after a short internet drop.
+- **Write variations.** Each group gets one of your versions at random, or the one you choose for it.
 - **Add link previews.** Pick which link in your post becomes the preview card.
 - **Schedule posts.** Choose a future date and time and Facebook publishes it for you.
 - **Reuse your work.** Save campaigns and group lists, then run, duplicate or edit them in one click.
@@ -48,11 +49,12 @@ When it finishes, you get a summary with every post link. The full history lives
 ### See what is happening
 - **Run control in the top bar.** Progress, time to the next post, Pause, Resume and Stop, on every page.
 - **Dashboard.** Posts today, pending posts, 7-day success rate and lifetime total, with a live log.
-- **Activity log.** Filter by Posted, Pending, Failed, Skipped or Breaks, open any post, export to CSV.
+- **Activity log.** Filter by Posted, Pending, Failed, Skipped or Breaks, search, open any post, export to CSV.
+- **Run history.** Every run kept for 90 days, with **Retry failed** for the groups that did not post.
 - **Groups page.** Pictures, member counts, last visited time and a details panel for each group.
 
 ### Keep your data
-- **Backup and transfer.** Export campaigns, group lists and preferences, and import them on another computer. You see a preview first, and your Facebook login and license are never included. Free on every plan.
+- **Backup and transfer.** Export campaigns, group lists, preferences and run history, and import them on another computer. You see a preview first, and your Facebook login and license are never included. Free on every plan.
 - **Light and dark themes.** Follow your system or choose one in Settings.
 
 ---
@@ -68,15 +70,13 @@ Want the details? Read [Is Facebook auto posting safe?](https://tigerzplace.com/
 
 ---
 
-## 🆕 New in v2.3: a fresh look
+## 🆕 New in v2.4: content and records
 
-- New sidebar with Dashboard, Campaigns, Groups, Activity, Insights and Settings
-- Campaigns built in four steps: Write, Audience, Timing and safety, Review and launch
-- Test post to one group before you launch
-- Redesigned Dashboard, Activity log and Groups page
-- Backup and transfer
-- Dark theme
-- Clearer license messages, plus **Settings → Check license** after a purchase or upgrade
+- Up to 10 photos in one post, with a different set for each variation if you want
+- Video posts
+- Choose which variation each group receives, or keep it random
+- Run history for 90 days, Recent runs on the Dashboard and **Retry failed**
+- Search the Activity log and look back at past runs
 
 Your saved campaigns, group lists and settings carry over. To update, replace all files in your FAP folder with the new version (do not mix old and new files), then click **Reload** on `chrome://extensions`.
 
@@ -98,7 +98,7 @@ Full history: [What's New](docs/WHAT%27S_NEW.md)
 
 ## 💳 Plans & support
 
-FAP has four plans: **Freemium, Basic, Pro and Advance**. Locked features show which plan unlocks them. [Compare plans](https://tools.tigerzplace.com/pricing/)
+FAP has four plans: **Freemium, Basic, Pro and Advance**. Run history needs Basic or above; several photos, video and a variation per group need Pro or Advance. Locked features show which plan unlocks them. [Compare plans](https://tools.tigerzplace.com/pricing/)
 
 After buying, [activate your license](https://tools.tigerzplace.com/activate/?tool=fap&tier=pro) and keep your **extension ID** handy.
 

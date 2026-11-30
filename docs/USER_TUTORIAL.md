@@ -1,4 +1,4 @@
-# Facebook Auto Poster v2.3 — User Tutorial
+# Facebook Auto Poster v2.4 — User Tutorial
 
 A step-by-step guide to installing, configuring, and using the Facebook Auto Poster (FAP) Chrome extension.
 
@@ -16,7 +16,7 @@ A step-by-step guide to installing, configuring, and using the Facebook Auto Pos
 3. [Loading Your Groups](#3-loading-your-groups)
 4. [Choosing Groups for a Campaign](#4-choosing-groups-for-a-campaign)
 5. [Writing Your Post](#5-writing-your-post)
-6. [Adding Photos](#6-adding-photos)
+6. [Adding Photos and Video](#6-adding-photos-and-video)
 7. [Link Previews](#7-link-previews)
 8. [Delay Between Posts](#8-delay-between-posts)
 9. [Starting a Campaign](#9-starting-a-campaign)
@@ -75,7 +75,7 @@ Click **"Load unpacked"** and select the FAP extension folder (the one containin
 You should see "Facebook Auto Poster" appear in your extensions list with the FAP icon. Pin it to your toolbar for easy access.
 
 ```
-📸 Screenshot: FAP extension card in chrome://extensions showing version 2.3.0
+📸 Screenshot: FAP extension card in chrome://extensions showing version 2.4.0
 📸 Screenshot: FAP icon pinned in Chrome toolbar
 ```
 
@@ -102,7 +102,7 @@ Click the FAP icon in your Chrome toolbar. The extension will:
 
 FAP opens on the free plan with core features unlocked. To unlock more groups, photo posts and other plan features, pick a plan on the [pricing page](https://tools.tigerzplace.com/pricing/), then follow the steps to [activate your license](https://tools.tigerzplace.com/activate/?tool=fap&tier=pro). See [Plans and Locked Features](#20-plans-and-locked-features) for what each plan includes.
 
-If your license has not been activated on this computer yet, FAP shows a full-page **Activate FAP** screen with three choices: start free, enter a key you already have, or buy a plan. After you activate, press **I've activated, check again**.
+If your license has not been activated on this computer yet, FAP shows a full-page **Activate FAP** screen with three choices: **Activate freemium** (free, no payment), enter a key you already have, or buy a plan. After you activate, press **I've activated, check again**.
 
 > Need a walkthrough of buying and activating? See the [licensing guide](https://tigerzplace.com/how-to-buy-tool-license/) on the blog.
 
@@ -115,7 +115,7 @@ FAP has six pages in the dark sidebar on the left:
 | **Dashboard** | Your numbers for today, the live run monitor, the live log and a short Get started list |
 | **Campaigns** | Your saved campaigns. Create, open, duplicate, import and export them here |
 | **Groups** | Every group you have joined, your saved group lists, and details for one group at a time |
-| **Activity** | The posting log with filters and CSV export |
+| **Activity** | The posting log with filters, search and CSV export, and your run history |
 | **Insights** | Reserved for a later release |
 | **Settings** | License and plan, Backup and transfer, Preferences, Notifications, Updates and help |
 
@@ -179,6 +179,8 @@ You choose groups inside a campaign, in the **Audience** step (step 2 of the cam
 
 The **Reload** button next to the source refreshes groups from Facebook. Under the table, **Show more** loads the next batch of rows.
 
+If your campaign has post variations, the **How variations are given out** card on this step lets you keep them random or assign one per group. See [Post Variations](#14-post-variations).
+
 At the bottom of the step, the switch **Skip a group for the rest of the run when a post goes to pending** is on by default. It saves posts for groups that need admin approval.
 
 ```
@@ -213,27 +215,51 @@ FAP supports full Unicode — emojis, special characters, and non-English text a
 
 ---
 
-## 6. Adding Photos
+## 6. Adding Photos and Video
 
-> **Plan note:** Photo posts are available on the **Basic** plan and above. On the free plan the Photos card shows which plan unlocks it — see [Plans and Locked Features](#20-plans-and-locked-features).
+> **Plan note:** One photo per post is available on the **Basic** plan and above. Several photos and video posts need **Pro** or **Advance**. A locked card shows which plan unlocks it — see [Plans and Locked Features](#20-plans-and-locked-features).
+
+A post carries either photos or one video, not both.
 
 ### Step 1: Choose "Photos"
 
-In the **Photos** card of the Write step, switch from **Text only** to **Photos**.
+In the **Photos and video** card of the Write step, switch from **Text only** to **Photos**.
 
-### Step 2: Pick a Photo
+### Step 2: Pick Your Photos
 
-Click the drop zone to browse, or drag a photo onto it. JPG, PNG, GIF and WEBP work, up to 10 MB. One photo per campaign for now; every variation shares it.
+Click the drop zone to browse, or drag photos onto it. JPG, PNG, GIF and WEBP work, up to 10 MB each, and up to **10 photos** per post. Use **Add photos** to add more.
 
 ```
-📸 Screenshot: Photos card with the drop zone
+📸 Screenshot: Photos and video card with several photos and the Cover label
 ```
 
-### Step 3: Preview or Remove
+### Step 3: Order, Preview or Remove
 
-The photo appears in the media tray and in the Preview panel. Use the remove button on the photo, or switch back to **Text only**, to post without it.
+The first photo is the **cover**. Drag a photo to change the order. Use the remove button on a photo, or switch back to **Text only**, to post without it.
 
-> **Note:** A photo replaces the link preview for every variation in the run.
+### Different Photos for Each Variation
+
+When the campaign has two or more variations, switch on **Different photos for each variation**. Tabs appear: **Shared**, **Variation 1**, **Variation 2** and so on. A variation without its own photos posts the shared set; if there is no shared set either, it posts text only.
+
+```
+📸 Screenshot: The switch and the photo set tabs
+```
+
+### Posting a Video
+
+1. Switch to **Video**.
+2. Click the drop zone or drag a video onto it. MP4 or MOV work best. One video, shared by every variation.
+3. The card shows the file name, length and size, and about how long each upload takes.
+
+During the run the video is uploaded again for **every group**, with the progress shown. **Keep the FAP tab open** until the run ends. If your internet drops for a moment, FAP picks the upload up again. Pressing **Stop** cancels the upload. Video posts cannot be scheduled yet.
+
+```
+📸 Screenshot: Video card with name, length, size and upload progress
+```
+
+> **Note:** Photos or a video replace the link preview for every variation in the run.
+
+> **Note:** Photo and video files are not stored inside a saved campaign. When you open one that had them, the Write step shows a notice, and FAP does not start until you add them again or press **Post without them**.
 
 ---
 
@@ -308,7 +334,7 @@ Treat the table as a safe starting point; longer is always safer.
 
 ### Step 1: Open "Review and launch"
 
-The last step lists what is ready (post text, groups, delay, safety break, photos, license) and what needs attention. Each line that needs attention has a button that takes you to the right step. The top of the card shows **Ready** or **Needs attention**.
+The last step lists what is ready (post text, groups, delay, safety break, photos or video, license) and what needs attention. Each line that needs attention has a button that takes you to the right step. The top of the card shows **Ready** or **Needs attention**.
 
 The **Plan check** card shows whether your plan allows this run, the same answer you get when you press Start.
 
@@ -316,7 +342,7 @@ The **Posting timeline** shows when each post will go out; safety breaks are the
 
 ### Step 2: Send a Test Post (Optional)
 
-Pick one group and press **Send test post**. FAP posts variation 1 to that group so you can check the text, photo and link preview. It is a normal post.
+Pick one group and press **Send test post**. FAP posts variation 1 to that group so you can check the text, photos or video and link preview. It is a normal post.
 
 ### Step 3: Press "Start posting"
 
@@ -390,7 +416,9 @@ The **Campaigns** page lists your saved campaigns with their variations, media, 
 
 ### Open a Campaign
 
-Press **Open** on a row. FAP restores the name, the variations, the groups, the link previews and every timing and safety setting. Go to **Review and launch** and press **Start posting**.
+Press **Open** on a row. FAP restores the name, the variations, the groups, the link previews, the variation assignments and every timing and safety setting. Photo and video files are not stored in the campaign: if it had any, add them again when FAP asks, or press **Post without them**. Photos or video from a campaign you had open before are cleared. Then go to **Review and launch** and press **Start posting**.
+
+The **Last run** column shows when each campaign last ran (Basic plan and above).
 
 If a campaign was saved on a bigger plan than you have now, it still opens, but the extra variations and groups are not used, and a notice tells you.
 
@@ -432,7 +460,7 @@ Switch back to **Right away** to post immediately again.
 
 ## 14. Post Variations
 
-A campaign can hold several different posts. FAP gives each group one variation, picked at random. Different wording lowers the chance of spam flags.
+A campaign can hold several different posts. Each group gets one variation: picked at random, or the one you assign to it. Different wording lowers the chance of spam flags.
 
 ### How It Works
 
@@ -442,6 +470,20 @@ A campaign can hold several different posts. FAP gives each group one variation,
 
 ```
 📸 Screenshot: Variation cards V1 to V3 with the meter
+```
+
+### Choose the Variation for Each Group (Pro and Advance)
+
+For example, English for some groups and Urdu for others.
+
+1. In the **Audience** step, find **How variations are given out** and press **Assign per group**
+2. A **Variation** column appears in the group table. Pick **V1**, **V2** … or **Any** for each group (Any stays random)
+3. To set many at once, select the groups, choose a variation and press **Assign selected**
+
+The assignment is saved with the campaign and is fixed once a run starts. If you remove a variation, groups assigned to it go back to **Any**. A campaign saved with assignments and opened on a plan without this feature shows a notice; press **Run as random** if you want to post it anyway.
+
+```
+📸 Screenshot: Audience step with Assign per group and the Variation column
 ```
 
 ### Why Use This
@@ -457,17 +499,29 @@ A campaign can hold several different posts. FAP gives each group one variation,
 ### Dashboard
 
 The Dashboard shows:
-- **Posted today**, **Pending approval**, the **Success rate** for the last 7 days and your lifetime posts
+- **Posted today**, **Pending approval**, the success rate (last 7 days with run history, today only without it) and your lifetime posts
 - The **run monitor** for the current or last run
 - The **live log** with the last events
+- **Recent runs**, your last four runs (Basic plan and above)
 - A **Get started** list that ticks itself as you load groups, save a campaign, send a test post and export a backup. It disappears when it is done
 
 ### Activity
 
-**Activity → Log** lists every group posted to in this session. Use the chips (**All**, **Posted**, **Pending**, **Failed**, **Skipped**, **Breaks**) to filter. Each row has the time, the status, the group, the variation, a short detail and a **View post** link. **Export CSV** saves the log as a file; **Clear** empties it.
+**Activity → Log** lists every group posted to in this session. Use the chips (**All**, **Posted**, **Pending**, **Failed**, **Skipped**, **Breaks**) to filter, and the search box to find a group, status or detail. The **Show** menu switches between **This session**, **This run** and, with run history, any past run. Each row has the time, the status, the group, the variation, a short detail and a **View post** link. **Export CSV** saves the log as a file; **Clear** empties the current session's log.
 
 ```
-📸 Screenshot: Activity log with the status chips
+📸 Screenshot: Activity log with the status chips, Show menu and search
+```
+
+### Run History (Basic plan and above)
+
+**Activity → Run history** keeps every run for 90 days, on this computer, separately for each Facebook account. Each row shows when it started, the campaign, a result bar, how many groups were posted, pending and failed, and how long it took. A run you stopped says so, and a run cut off by a closed tab is marked **Incomplete**.
+
+- **Log** opens that run's results in the log
+- **Retry failed** opens the campaign with only the failed groups selected (pending groups are not included). Nothing is sent until you press **Start posting**. The campaign must still be saved or open. If it had photos or video that are no longer selected, FAP asks for them first
+
+```
+📸 Screenshot: Run history tab with Retry failed
 ```
 
 ---
@@ -564,7 +618,7 @@ If **5 posts fail in a row**, FAP pauses the campaign automatically so you can c
 
 ## 20. Plans and Locked Features
 
-FAP comes in four plans: **Freemium, Basic, Pro and Advance**. Core posting and the group list features (profile pictures, Last visited and sorting) are available on every plan. Some capabilities — such as the number of groups per campaign, photo posts, and scheduling — depend on your plan.
+FAP comes in four plans: **Freemium, Basic, Pro and Advance**. Core posting and the group list features (profile pictures, Last visited and sorting) are available on every plan. Some capabilities — such as the number of groups per campaign, photo posts and scheduling — depend on your plan. Run history needs **Basic** or above; several photos, video posts and a variation per group need **Pro** or **Advance**.
 
 - When a feature is locked, its card tells you **which plan unlocks it** and has a **See plans** button
 - **Settings → License and plan** lists everything your plan includes, your license ID and the dates, and has a **Check license** button that reads your license fresh from the server (you can use it once every 30 seconds)
@@ -582,7 +636,7 @@ Your campaigns, group lists and preferences live in this browser. A backup file 
 ### Export
 
 1. Open **Settings → Backup and transfer** and press **Export a backup**
-2. Tick what you want: campaigns, group lists, preferences
+2. Tick what you want: campaigns, group lists, preferences and run history (when your plan includes it). Imported runs are marked as imported and are not added to your counts
 3. Save the file. It is named like `fap-backup-2026-11-01.fap.json`
 
 To export just one item, use **Export** on a campaign row (or in the editor), or on a saved list in **Groups → Saved lists**.
@@ -699,6 +753,16 @@ Keep using the **same folder** — your license stays linked to it. Your campaig
 
 - The card tells you which plan unlocks it — see [Plans and Locked Features](#20-plans-and-locked-features)
 - Just bought or upgraded? [Activate your license](https://tools.tigerzplace.com/activate/?tool=fap&tier=pro), press **Check license** in Settings, then reload FAP if needed
+
+### A video upload is slow or fails
+
+- The video is uploaded for every group, so long videos and many groups take a while. Keep the FAP tab open
+- If it fails, check your connection and use **Retry failed** or run again
+- If FAP says the extension needs a reload, open `chrome://extensions`, press reload on FAP and try again
+
+### Photos or video are missing from an opened campaign
+
+- The files are not stored inside a saved campaign. Add them again in the **Write** step, or press **Post without them**. Until then **Start posting** does not run
 
 ### "Start posting" is greyed out
 

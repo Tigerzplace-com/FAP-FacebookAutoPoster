@@ -220,6 +220,8 @@
             <div class="rd-rail">
               <div class="card" id="dashLiveLog"></div>
               <div class="card" id="dashGetStarted" hidden></div>
+              <!-- v2.4 slot: Recent runs. Empty and hidden until the feature is built. -->
+              <div class="card" id="slotRecentRuns" hidden data-fap-feature="campaign_history" data-fap-multi></div>
             </div>
           </div>
 
@@ -375,27 +377,41 @@
                   </div>
                 </div>
 
+                <!-- v2.4: a saved campaign had photos or a video that must be added again (drawn by plan_ui.js, outside the lock veil) -->
+                <div class="card" id="mediaNotice" hidden></div>
+
                 <div class="card" id="imageUploadBlock" data-fap-feature="image_post" data-fap-lock="pending">
                   <div class="ch">
                     <div>
-                      <div class="ct">Photos</div>
-                      <div class="cs">Shared by every variation.</div>
+                      <div class="ct">Photos and video</div>
+                      <div class="cs" id="mediaSub">Shared by every variation.</div>
                     </div>
                     <div class="seg" id="mediaSeg" role="group" aria-label="Media type">
                       <button type="button" data-media="text" aria-pressed="true">Text only</button>
                       <button type="button" data-media="photos" aria-pressed="false">Photos</button>
+                      <button type="button" data-media="video" aria-pressed="false" hidden>Video</button>
                     </div>
                   </div>
                   <div class="cb">
                     <div id="mediaTextOnly" class="empty">This campaign posts text only, with a link preview when the post has a link.</div>
 
                     <div id="mediaPhotos" hidden>
+                      <!-- v2.4 multi_image: different photos for each variation (imageUpload.js shows this with 2+ variations) -->
+                      <div id="photoPerVarRow" class="cx-pervar" hidden>
+                        <div class="cx-pervar__h">
+                          <span class="sm">Different photos for each variation</span>
+                          <button id="photoPerVarSwitch" class="sw" type="button" role="switch" aria-checked="false" aria-label="Different photos for each variation"></button>
+                        </div>
+                        <div id="photoSetTabs" class="seg" role="group" aria-label="Photo set" hidden></div>
+                        <div id="photoSetNote" class="xs mu" hidden></div>
+                      </div>
+
                       <!-- Drop zone / file picker (imageUpload.js owns these three ids) -->
                       <div id="imageDropZone" class="cx-dz">
                         <i class="material-icons" aria-hidden="true">add_photo_alternate</i>
-                        <div class="cx-dz__t">Click to select or drag and drop a photo</div>
-                        <div class="xs mu">JPG, PNG, GIF or WEBP, up to 10 MB. One photo for now.</div>
-                        <input type="file" id="imageFileInput" accept="image/*" style="display:none;" />
+                        <div class="cx-dz__t">Click to select or drag and drop photos</div>
+                        <div class="xs mu">JPG, PNG, GIF or WEBP, up to 10 MB each.</div>
+                        <input type="file" id="imageFileInput" accept="image/*" multiple style="display:none;" />
                       </div>
 
                       <!-- Media tray, filled by imageUpload.js after a file is picked -->
@@ -414,6 +430,35 @@
                       <div id="multiPostImageNote" class="xs mu" style="display:none;">
                         A photo replaces the link preview for every variation in the run.
                       </div>
+
+                      <!-- v2.4 multi_image: shown once there is a first photo (imageUpload.js). Locked plan: the gate swaps it for one "Multiple images / Upgrade" row. -->
+                      <div id="slotMultiImage" hidden data-fap-feature="multi_image" data-fap-lock-mode="compact">
+                        <div class="cx-photos">
+                          <div class="xs mu"><b id="photosCount">0 of 10</b> photos. The first photo is the cover. Drag a photo to reorder.</div>
+                          <button type="button" class="btn s" id="photosAddBtn">Add photos</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- v2.4 video_post: Video segment (videoUpload.js). campaigns_ui.js shows it, the gate locks it. -->
+                    <div id="slotVideoPost" hidden data-fap-feature="video_post">
+                      <div id="videoDropZone" class="cx-dz">
+                        <i class="material-icons" aria-hidden="true">video_library</i>
+                        <div class="cx-dz__t">Click to select or drag and drop a video</div>
+                        <div class="xs mu">MP4 or MOV works best. One video, shared by every variation.</div>
+                        <input type="file" id="videoFileInput" accept="video/*,.mkv,.flv,.avi,.wmv,.mts,.m2ts,.ts,.vob,.3gp" style="display:none;" />
+                      </div>
+                      <div id="videoCard" class="cx-video" hidden>
+                        <img id="videoThumb" class="cx-video__thumb" alt="" hidden />
+                        <div class="cx-video__info">
+                          <div id="videoName" class="cx-video__name"></div>
+                          <div id="videoMeta" class="xs mu"></div>
+                        </div>
+                        <button type="button" class="btn s" id="videoRemoveBtn">Remove</button>
+                      </div>
+                      <div id="videoProgress" class="bar" hidden><i id="videoBar" style="width:0%"></i></div>
+                      <div id="videoStatus" class="xs" role="status"></div>
+                      <div id="videoNote" class="xs mu"></div>
                     </div>
                   </div>
                 </div>
@@ -462,6 +507,7 @@
                         <th>Group</th>
                         <th>Members</th>
                         <th id="audVisitedHead">Last visited</th>
+                        <th id="audVariationHead">Variation</th>
                         <th>Status</th>
                       </tr></thead>
                       <tbody id="audBody"></tbody>
@@ -480,6 +526,12 @@
                     <button class="sw" type="button" role="switch" id="skipPendingSwitch" aria-checked="true" aria-label="Skip pending groups"></button>
                   </div>
                 </div>
+
+                <!-- v2.4: a saved "assign" campaign opened on a plan without the feature (drawn by plan_ui.js, outside the lock veil) -->
+                <div class="card" id="rotNotice" hidden></div>
+
+                <!-- v2.4: "How variations are given out" (random or assign), drawn by plan_ui.js -->
+                <div class="card" id="slotPerPostGroups" hidden data-fap-feature="per_post_groups"></div>
               </section>
 
               <!-- ===== Step 3: Timing and safety (B5). Every control id is the 2.2 one; only the markup around them changed. ===== -->
@@ -930,22 +982,30 @@
 
         </div>
 
-        <!-- Activity (B6): the Log tab. Run history (2.4) and Proof reports (2.5) are not drawn yet. -->
+        <!-- Activity (B6): the Log tab. Run history (2.4, history.js) is the second tab. Proof reports (2.5) are not drawn yet. -->
         <div class="view cx rd" id="view-activity">
 
           <div class="cx-bar">
             <div class="cx-tabs" role="tablist" aria-label="Activity">
-              <button class="cx-tab" role="tab" type="button" aria-selected="true" id="actTabLog">Log</button>
+              <button class="cx-tab" role="tab" type="button" aria-selected="true" id="actTabLog" data-act-tab="log">Log</button>
+              <button class="cx-tab" role="tab" type="button" aria-selected="false" id="actTabRuns" data-act-tab="runs">Run history</button>
             </div>
           </div>
 
-          <div class="card">
+          <div class="card" id="actLogCard">
             <div class="ch">
               <div class="row" id="actChips" role="group" aria-label="Filter the log"></div>
               <div class="row">
                 <button class="btn s" type="button" id="actExport"><i class="material-icons" aria-hidden="true">file_download</i>Export CSV</button>
                 <button class="btn s ghost" type="button" id="actClear">Clear</button>
               </div>
+            </div>
+            <div class="ch hs-filters">
+              <div class="row">
+                <label class="xs mu" for="actRunSel">Show</label>
+                <select class="sel" id="actRunSel" aria-label="Which run to show"></select>
+              </div>
+              <input class="inp hs-search" type="search" id="actSearch" placeholder="Search group, status or detail" aria-label="Search the log" autocomplete="off" />
             </div>
             <div class="tw" id="actTableWrap">
               <table class="t rd-table" aria-label="Posting log">
@@ -956,6 +1016,9 @@
             <div class="cb" id="actEmpty" hidden><div class="empty">Nothing has been posted in this session yet. Every group shows up here as it happens.</div></div>
             <div class="cf" id="actFoot" hidden></div>
           </div>
+
+          <!-- v2.4 slot: Run history and Retry failed. Empty and hidden until the feature is built. -->
+          <div class="card" id="slotRunHistory" hidden data-fap-feature="campaign_history" data-fap-multi></div>
 
         </div>
 
@@ -1123,6 +1186,7 @@
 
   <script type="text/javascript" src="/scripts/core/api.js"></script>
   <script type="text/javascript" src="/scripts/core/imageUpload.js"></script>
+  <script type="text/javascript" src="/scripts/core/videoUpload.js"></script>
   <!-- Audience, Timing and Review steps of the campaign editor (FAP_PLAN). Loads before campaigns_ui.js, which asks it for the readiness list. -->
   <script type="text/javascript" src="/scripts/core/plan_ui.js"></script>
   <!-- Campaign library, editor header, stepper, preview rail (FAP_CAMPAIGNS). frame.js binds its actions in main(). -->
@@ -1130,6 +1194,8 @@
   <script type="text/javascript" src="/scripts/core/campaigns_ui.js"></script>
   <!-- Run capsule, Dashboard and Activity log (FAP_RUN_UI). Listens to the run events FAP_UI.emit() carries from frame.js. -->
   <script type="text/javascript" src="/scripts/core/run_ui.js"></script>
+  <!-- Run history (FAP_HISTORY): records each run, draws Recent runs and Activity > Run history, does Retry failed. Listens to the same run events; frame.js binds the retry action in main(). -->
+  <script type="text/javascript" src="/scripts/core/history.js"></script>
   <!-- Groups page: All groups, Saved lists and the details panel (FAP_GROUPS). Reads the saved lists through FAP_PLAN. -->
   <script type="text/javascript" src="/scripts/core/groups_ui.js"></script>
   <!-- Settings: License and plan, Preferences, Notifications, Updates and help (FAP_SETTINGS). Reads FAP_GATE and FAP_UI; run_ui.js and frame.js ask it for two preferences. -->

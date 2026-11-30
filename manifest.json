@@ -4,7 +4,7 @@
    "name": "Facebook Auto Poster",
    "short_name": "FAP",
    "description": "Post to multiple Facebook groups at once with safe delays, image posts and activity logs. Built for marketers and community managers.",
-   "version": "2.3.0",
+   "version": "2.4.0",
    "minimum_chrome_version": "88",
 
    "icons": {

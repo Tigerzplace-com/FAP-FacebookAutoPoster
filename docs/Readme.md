@@ -15,6 +15,18 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
 
 ## ✨ Key Features
 
+- **Several Photos in One Post (v2.4, Pro and Advance)**  
+  Add up to 10 photos, drag to reorder them and use the first as the cover. With post variations you can give each one its own photos.
+
+- **Video Posts (v2.4, Pro and Advance)**  
+  Post a video to your groups, with upload progress and resume after a short internet drop. The video is uploaded for every group, so keep the tab open during the run. Video posts cannot be scheduled yet.
+
+- **Variation per Group (v2.4, Pro and Advance)**  
+  Choose which version of your post each group receives, or keep it random.
+
+- **Run History & Retry Failed (v2.4, Basic and above)**  
+  Every run is kept on your computer for 90 days with the result for each group. Open a past run again with only the failed groups selected.
+
 - **New Look: Sidebar, Light & Dark Themes (v2.3)**  
   A sidebar with six pages — **Dashboard**, **Campaigns**, **Groups**, **Activity**, **Insights** and **Settings** — plus a top bar that shows the run, your license and your Facebook account on every page. Choose **System**, **Light** or **Dark** in Settings.
 
@@ -35,7 +47,7 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
   → [How to post in multiple Facebook groups at once (safely)](https://tigerzplace.com/how-to-post-in-multiple-facebook-groups-at-once-safely/)
 
 - **Image Posting**  
-  Attach a photo to any post. FAP handles the full upload pipeline automatically — drag and drop or click to browse, see a live upload progress bar and preview card, and the image is attached to every group post in the campaign. Supports JPEG, PNG, and WebP.
+  Attach photos to your post — drag and drop or click to browse, see them in a preview, and FAP attaches them to every group post in the campaign. Supports JPG, PNG, GIF and WEBP, up to 10 MB each.
 
 - **Dual-Handle Delay Slider with Presets**  
   Configure your wait time using a visual range slider. Drag the min/max handles to set a delay window, or click a preset button (1–3 min, 3–20 min, 20–30 min, etc.) to apply it instantly. Custom minute values can also be entered directly.
@@ -72,7 +84,7 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
   If your post contains one or more links, choose which one to use for the Facebook-style preview card. Preview data is fetched on demand, reused during posting, and saved with campaigns.
 
 - **Multiple Posts Feature**  
-  Write multiple post variations, each as a card with its own preview. FAP cycles through them across groups — Post 1 → Group 1, Post 2 → Group 2, etc. — reducing detection risk from identical content. Your plan shows how many variations it allows.
+  Write multiple post variations, each as a card with its own preview. Each group gets one of them at random, or the one you assign to it — reducing detection risk from identical content. Your plan shows how many variations it allows.
 
 - **Saved Group Lists & Groups Page**  
   Save sets of groups (e.g., "Marketing Groups", "Local Buy/Sell") as named lists. The **Groups** page has an All groups tab and a Saved lists tab; click a group to see its details, open it on Facebook, refresh it, or add it to a saved list.
@@ -94,10 +106,10 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
 ## 🧩 How It Works (High-Level)
 
 1. **Load Groups** — FAP reads your joined Facebook groups and displays them on the **Groups** page with pictures, member counts and last-visited times.
-2. **Write** — Start a campaign and write your post. Optionally add variations, an image or a link preview.
+2. **Write** — Start a campaign and write your post. Optionally add variations, photos, a video or a link preview.
 3. **Audience** — Choose specific groups or load a saved group list.
 4. **Timing and safety** — Set your delay range with the slider or presets (FAP recommends the safest tier for your group count), plus an optional Safety Break and schedule.
-5. **Review and launch** — Check the list of results, optionally send a test post to one group, then click **Launch**. FAP posts to each group one by one. The first post begins immediately.
+5. **Review and launch** — Check the list of results, optionally send a test post to one group, then click **Start posting**. FAP posts to each group one by one. The first post begins immediately.
 6. **Monitor Live** — Follow the run in the top bar, the Dashboard run monitor and the live log.
 7. **Review Summary** — When posting completes, a summary modal shows your results and all post links. The full history stays in **Activity**.
 
@@ -122,12 +134,12 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
 
 5. **Set Up Your Campaign**
    - Open **Campaigns** and start a new one (or open a saved campaign).
-   - **Write** your post, optionally attach an image.
+   - **Write** your post, optionally attach photos or a video.
    - Pick groups (or a saved list) in **Audience**.
    - Set your delay in **Timing and safety** — or accept the smart recommendation.
 
 6. **Review and Launch**
-   - Check the **Review and launch** step, optionally send a test post, then press **Launch**. Follow the run in the top bar and on the Dashboard.
+   - Check the **Review and launch** step, optionally send a test post, then press **Start posting**. Follow the run in the top bar and on the Dashboard.
 
 7. **Review Results**
    - The post-run summary modal shows your success rate and all post links. Open **Activity** for the full log and CSV export.
@@ -152,7 +164,23 @@ Instead of copy-paste spam or risky bots, FAP keeps you in control: you choose t
 
 ---
 
-## 🆕 What's New in v2.3 — A New Look
+## 🆕 What's New in v2.4 — Content and Records
+
+**More in every post** — Up to 10 photos, different photos for each variation, or a video.
+
+**A variation for each group** — Assign versions group by group, or keep them random.
+
+**Run history** — 90 days of runs with the result for each group, Recent runs on the Dashboard and **Retry failed**.
+
+**Smarter log** — Search, and look back at past runs.
+
+**Fixes** — A fresh variation after a pending post, and a clear message when no group is selected.
+
+Photos, video and variation per group need Pro or Advance; run history needs Basic or above. All saved campaigns, group lists and settings carry over — no migration needed.
+
+---
+
+## What's New in v2.3 — A New Look
 
 **New layout** — Sidebar with Dashboard, Campaigns, Groups, Activity, Insights and Settings; a top bar with the run, your license and your Facebook account.
 

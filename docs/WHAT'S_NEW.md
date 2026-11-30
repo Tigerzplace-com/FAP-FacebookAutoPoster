@@ -4,6 +4,100 @@
 All notable user-facing changes to Facebook Auto Poster (FAP) are documented in this file.
  
  
+# What's New in v2.4
+
+Richer posts, and a memory of every run. Post several photos or a video, choose which
+version of your post each group gets, and see afterwards what happened in every group.
+All your saved campaigns, group lists and settings carry over as they are.
+
+---
+
+## Up to 10 Photos in One Post
+
+Add up to 10 photos to a post. Drag them to change the order; the first one is the cover.
+Remove any photo with one click. *(Pro and Advance plans)*
+
+## Different Photos for Each Version
+
+If your campaign has more than one post variation, switch on **Different photos for each
+variation** and give every version its own pictures. A version without its own photos
+uses the shared set. *(Pro and Advance plans)*
+
+## Video Posts
+
+Post a video to your groups. You see its name, length and size, and the upload progress
+while the run goes. If your internet drops for a moment, FAP picks the upload up again.
+The video is uploaded for every group, so keep the FAP tab open until the run ends.
+Video posts cannot be scheduled yet. *(Pro and Advance plans)*
+
+## Choose Which Post Each Group Gets
+
+Until now every group got a random variation. You can now pick one per group, for example
+English for some groups and Urdu for others. Select several groups and assign them all at
+once. *(Pro and Advance plans)*
+
+## Run History
+
+Every run is now kept on your computer for 90 days. Open **Activity > Run history** to
+see when it ran, how long it took and how many groups were posted, pending or failed.
+The Dashboard shows your last four runs, and your campaign list shows when each campaign
+last ran. *(Basic plan and above)*
+
+## Retry Failed Groups
+
+Press **Retry failed** on a past run. FAP opens that campaign with only the failed groups
+selected. Check it and press Start when you are ready. *(Basic plan and above)*
+
+## A Smarter Log
+
+Look back at any past run in the Activity log, and search it by group, status or detail.
+Looking up past runs needs run history; search works on every plan.
+
+---
+
+## What's Improved
+
+**Backup includes your history** — Run history can now go into a backup file together
+with your campaigns, group lists and preferences. *(Basic plan and above)*
+
+**Review shows your media** — The last step lists what each variation will send before
+you launch.
+
+## What's Fixed
+
+**Variations after a pending post** — When a post went to admin approval, the next group
+could get the same variation again. It now gets a fresh pick.
+
+**Start with no group selected** — FAP now tells you to select a group instead of doing
+nothing.
+
+**Timing step** — A saved campaign now opens with the right delay controls, without an
+extra empty box.
+
+**Posting as a Page** — The note that scheduling is not available now stays on the
+schedule card.
+
+**No more mixed-up photos** — Opening another campaign now clears the photos or video of
+the one you had open.
+
+**A reminder for photos and video** — When you open a campaign that was saved with
+photos or a video, FAP asks you to add them again, or to choose to post without them,
+before it starts.
+
+---
+
+## Upgrade Notes
+
+No migration needed. Replace all files in your existing FAP folder with the new version
+(don't mix old and new files), then click Reload on `chrome://extensions`. All saved
+campaigns, group lists and settings are fully preserved.
+
+Photo and video files are not stored inside a saved campaign. After you open one, FAP
+asks you to add them again.
+
+---
+
+
 # What's New in v2.3
 
 FAP has a new look. Everything is easier to find, the campaign steps are laid out in
